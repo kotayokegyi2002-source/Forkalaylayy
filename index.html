@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Do you love me?</title>
+    <style>
+        /* Force light mode and prevent background glitch */
+        :root { color-scheme: light !important; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe6eb !important;
+            background-image: radial-gradient(#ffccd5 20%, transparent 20%) !important;
+            background-size: 20px 20px !important;
+            color: #d63384 !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .container {
+            text-align: center;
+            background: #ffffff !important;
+            padding: 40px 25px;
+            border-radius: 24px;
+            box-shadow: 0 12px 28px rgba(214, 51, 132, 0.15);
+            max-width: 360px;
+            width: 85%;
+            position: relative;
+            border: 2px solid #ffb3c6;
+        }
+
+        h2 {
+            color: #d63384 !important;
+            margin-bottom: 25px;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 1px 1px 0px #ffffff;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.4;
+        }
+
+        .gif-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px auto;
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 15px;
+            height: 70px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.1s ease;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        #yesBtn {
+            background-color: #28a745 !important;
+            color: #ffffff !important;
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: #dc3545 !important;
+            color: #ffffff !important;
+            position: absolute;
+            z-index: 999;
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="gif-container">
+            <img id="mainGif" src="https://media.tenor.com/w8N6b956Z_MAAAAi/cute-cat.gif" alt="Cute Cat">
+        </div>
+        <h2 id="questionText">ကိုယ့်ကိုချစ်လား? ❤️</h2>
+        
+        <div class="btn-container" id="btnContainer">
+            <button id="yesBtn" onclick="selectYes()">YES</button>
+            <button id="noBtn" onmouseenter="moveNoButton()" onclick="moveNoButton()" ontouchstart="moveNoButton(event)">NO</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionText = document.getElementById('questionText');
+        const mainGif = document.getElementById('mainGif');
+        const btnContainer = document.getElementById('btnContainer');
+        
+        let noClickCount = 0;
+        const phrases = [
+            "ခဏလေး... သေჩာလို့လား? 🥺",
+            "ဟင့်အင်း... မဟုတ်သေးပါဘူး 😭",
+            "ပြန်စဉ်းစားပါဦး... 👀",
+            "အတည်ကြီးပြောနေတာလား... 😤",
+            "စနောက်မနေနဲ့တော့နော်... 🙄",
+            "ကဲ... နောက်ဆုံးအခွင့်အရေးပဲ... 💔"
+        ];
+
+        function moveNoButton(e) {
+            if (e) { e.preventDefault(); }
+            
+            const padding = 60;
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding) + padding/2;
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding) + padding/2;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            if (noClickCount < phrases.length) {
+                questionText.innerText = phrases[noClickCount];
+                noClickCount++;
+            }
+            
+            let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            if (currentSize < 35) { 
+                yesBtn.style.fontSize = (currentSize + 3) + 'px';
+            }
+        }
+
+        function selectYes() {
+            questionText.innerText = "ချစ်မယ်ဆိုတာ ကိုယ်သိပြီးသားပါ 🥰";
+            mainGif.src = "https://media.tenor.com/gYf_S_vA84AAAAAi/mochi-mochi-peach-cat-cat.gif";
+            btnContainer.style.display = 'none';
+            noBtn.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
